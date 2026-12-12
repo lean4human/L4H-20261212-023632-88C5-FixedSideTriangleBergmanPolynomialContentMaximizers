@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-023632-88C5-FixedSideTriangleBergmanPolynomialContentMaximizers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $N$ and every real $a>0$, determine all triangles of area one with a side of length $a$ that maximize $\\rho_N$ among triangles with those two constraints.\n\nFor the normalization in the paper, put the chosen side between $0$ and $ia$ in the complex plane and write the third vertex as $-2/a+i\\lambda$ with $\\lambda\\in\\mathbb{R}$. Give an exact rule in terms of $N$ and $a$ for the maximizing offsets $\\lambda$. Prove that the rule gives every offset whose triangle attains the global maximum and that each offset it gives attains that maximum.",
+          "title": "Kraus–Simanek Problem 2.6 on Bergman polynomial content of triangles with a fixed side length",
+          "value": "The problem asks how the full set of maximizing triangle shapes depends on the approximation degree and the prescribed side length. The known quadratic case exhibits a change from an isosceles maximizer as the prescribed side gets longer."
+        },
+        "zh": {
+          "statement": "对每个正整数 $N$ 和每个正实数 $a$，求出面积为一且有一条边长为 $a$ 的三角形中，使 $\\rho_N$ 取到最大值的全部三角形。\n\n按原文的坐标归一化，把所选边的端点放在复平面的 $0$ 和 $ia$，并将第三个顶点写成 $-2/a+i\\lambda$，其中 $\\lambda\\in\\mathbb{R}$。给出由 $N$ 和 $a$ 确定最大化偏移量 $\\lambda$ 的精确规则，并证明规则恰好给出取到全局最大值的全部偏移量。",
+          "title": "Kraus–Simanek 问题 2.6：固定边长三角形的 Bergman 多项式含量最大化",
+          "value": "本题要求确定所有最大化三角形的形状如何随逼近次数和指定边长变化。已知的二次情形表明，指定边长超过阈值后，以该边为底的等腰三角形失去最优性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Adam Kraus",
+          "Brian Simanek"
+        ],
+        "locator": "Section Two, Problem Two dot Six, on page six.",
+        "path": "README.md",
+        "prior_credit": "Kraus and Simanek proved the degree-one case and identified the range of side lengths for which the isosceles triangle with the prescribed base maximizes the degree-two content. Their proof also describes the critical points beyond that range. See Theorem Two dot Seven and its proof on pages six to eight.",
+        "revision": "747b8b7e17bd0f7a9dd521c34cb65a2f40c5bbfe",
+        "sha256": "f4864dddf42ccde799787f6eb29a6aae20ebd97d0ea8ab2991e93fc49f23f020"
+      },
+      "state": "preparing",
+      "target_digest": "981abf087dee0030c431b29bdde1c1844be1f3454f668bd79238304df98d6565"
+    }
+  }
 }

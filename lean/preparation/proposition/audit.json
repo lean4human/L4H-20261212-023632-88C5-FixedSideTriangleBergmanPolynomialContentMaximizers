@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree one is included and degree zero is excluded. Side lengths arbitrarily close to zero are allowed on the positive side.",
+      "clause": "parameters",
+      "conclusion": "Every eligible pair of parameters has its own list of maximizing offsets, with the same parameters used for all comparisons.",
+      "definitions": "The degree bounds the powers in the coefficient expansion, and the real side length specifies the selected vertical edge.",
+      "dependencies": "The parameter interpretation follows Problem Two dot Six on page six and the notation for natural numbers used in the preceding section.",
+      "hypotheses": "The paper requests a positive side length and uses a separate notation for naturals including zero. The two Lean inequalities enforce the stated positive ranges.",
+      "nonvacuity": "For each positive side length the normalized triangle at the midpoint offset has positive altitude and area one.",
+      "quantifiers": "The universal quantifiers choose the natural degree and real side length independently before the positive conditions are imposed.",
+      "scope_and_credit": "The quantifiers come from the problem posed by Adam Kraus and Brian Simanek in their first arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The altitude stays positive for every real offset, including the midpoint and offsets beyond either endpoint of the base.",
+      "clause": "triangle-family",
+      "conclusion": "Every allowable triangle with its specified side can be normalized to the Lean form by choosing the side endpoint order and moving it by a translation and a rotation.",
+      "definitions": "The interior of the convex hull of zero, the top of the vertical edge, and the specified third vertex is the open triangle determined by those vertices.",
+      "dependencies": "The normalization is stated in the proof of Theorem Two dot Seven and drawn in Figure Two. Orientation and position preserve the error infimum via the induced polynomial change of variable.",
+      "hypotheses": "Positive side length gives an altitude of two divided by that length. Half the product of the length and altitude is one.",
+      "nonvacuity": "The normalized family includes an isosceles member for every positive base length, and an arbitrary offset continues to give a nondegenerate triangle.",
+      "quantifiers": "The model covers every real third vertex offset for each fixed positive side length and keeps that side length throughout the comparison.",
+      "scope_and_credit": "The normalization is due to Kraus and Simanek in the cited preprint and implements their full fixed side family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Constant and lower degree polynomials are included. Each polynomial and the conjugation function are bounded on the closure of this finite triangle.",
+      "clause": "squared-content",
+      "conclusion": "The integral is the squared square integrable norm of the error, so its infimum equals the squared distance defining the paper's objective.",
+      "definitions": "Complex star is conjugation, complex volume gives planar area, and the integrand is the squared complex norm of the difference between conjugation and the polynomial.",
+      "dependencies": "Page two identifies the objective with squared distance to the polynomial subspace. The Lean expression uses the same area measure and finite polynomial space.",
+      "hypotheses": "The area measure is restricted to the open triangle. The coefficient space includes the zero polynomial and allows coefficients of leading powers to vanish.",
+      "nonvacuity": "The coefficient space contains the zero vector, all the integrals are finite, and their values have zero as a lower bound.",
+      "quantifiers": "The infimum ranges over every vector of complex coefficients with one slot for each power from zero through the bounding degree.",
+      "scope_and_credit": "The definition is credited to the corresponding discussion on page two of the Kraus and Simanek preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequality includes ties. The specification concerns membership, so the order of the list and repetitions of entries are immaterial.",
+      "clause": "global-maximizers",
+      "conclusion": "A listed offset has objective at least as large as every competitor, and every offset with that property is listed. The list must have at least one member.",
+      "definitions": "Membership means an offset is listed, and the right hand side is the global maximum predicate for the objective over the normalized family.",
+      "dependencies": "The criterion uses the squared distance defined on page two and the normalization of Figure Two. Its comparison direction follows the maximization in Problem Two dot Six.",
+      "hypotheses": "Both candidates and competitors have the same positive side length, degree, and unit area. No assumption of symmetry or uniqueness enters the classification.",
+      "nonvacuity": "A nonempty list forces attainment of the maximum and the reverse implication requires coverage of every attaining offset.",
+      "quantifiers": "After fixing degree and side length, the list is existentially quantified. The membership equivalence is universal in the offset and compares with every other real offset.",
+      "scope_and_credit": "Problem Two dot Six asks to find the maximizers. The manuscript requires an explicit rule. The Lean contract certifies the finite nonempty output and its membership specification.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aeabf3ce0718dab90832345656b667cfe05943ef44b4f43b2e1f25c0424736a3",
+  "repository": "lean4human/L4H-20261212-023632-88C5-FixedSideTriangleBergmanPolynomialContentMaximizers",
+  "reviewer_operation": "site-review-hvEgk1GxP2UIRmkfhljTIwl4KfyvrDEKp3PFdLEOFJU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem Two dot Six and the accompanying proof setup account for the positive degree, positive prescribed side, unit area, and all real offsets of the normalized triangles. The page two distance definition gives the same objective in the manuscript and Lean. The manuscript requires a concrete rule and proof that it outputs every global maximizer. The Lean statement requires a nonempty finite list, validates membership by an equivalence covering every real offset, and uses a weak comparison so all ties are included.",
+  "source_digest": "f4864dddf42ccde799787f6eb29a6aae20ebd97d0ea8ab2991e93fc49f23f020",
+  "target_id": "proposition"
+}

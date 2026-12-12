@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $N$ and every real $a>0$",
+      "id": "parameters",
+      "lean_fragment": "  ∀ (degree : ℕ) (baseLength : ℝ), 0 < degree → 0 < baseLength →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the normalization in the paper, put the chosen side between $0$ and $ia$ in the complex plane and write the third vertex as $-2/a+i\\lambda$ with $\\lambda\\in\\mathbb{R}$.",
+      "id": "triangle-family",
+      "lean_fragment": "  let triangle (baseLength offset : ℝ) : Set ℂ :=\n    interior (convexHull ℝ ({0, Complex.mk 0 baseLength,\n      Complex.mk (-2 / baseLength) offset} : Set ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Omega$ be the open interior of a triangle, let $dA$ be planar area measure, and let $\\mathcal{P}_N$ be the space of complex polynomials of degree at most $N$, including the zero polynomial. The objective is\n$$\n\\rho_N(\\Omega)=\\inf_{p\\in\\mathcal{P}_N}\\int_\\Omega\\lvert\\overline{z}-p(z)\\rvert^2\\,dA(z).\n$$\nThus $\\rho_N$ is the square of the Bergman polynomial content of degree $N$.",
+      "id": "squared-content",
+      "lean_fragment": "  let contentSquared (degree : ℕ) (baseLength offset : ℝ) : ℝ :=\n    sInf (Set.range fun coefficients : Fin (degree + 1) → ℂ =>\n      MeasureTheory.integral\n        ((MeasureTheory.volume : MeasureTheory.Measure ℂ).restrict (triangle baseLength offset))\n        (fun z : ℂ =>\n          ‖star z - Finset.univ.sum (fun j : Fin (degree + 1) =>\n            coefficients j * z ^ j.val)‖ ^ 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give an exact rule in terms of $N$ and $a$ for the maximizing offsets $\\lambda$. Prove that the rule gives every offset whose triangle attains the global maximum and that each offset it gives attains that maximum.",
+      "id": "global-maximizers",
+      "lean_fragment": "    ∃ offsets : List ℝ, offsets ≠ [] ∧\n      ∀ offset : ℝ, offset ∈ offsets ↔\n        ∀ otherOffset : ℝ,\n          contentSquared degree baseLength otherOffset ≤ contentSquared degree baseLength offset",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-747b8b7e17bd0f7a9dd521c34cb65a2f40c5bbfe",
+  "reading": {
+    "en": {
+      "contribution": "Give a rule that outputs the complete finite list of maximizing offsets from the degree and side length. Prove that its output is nonempty, that every listed offset attains the global maximum, and that every offset attaining it is listed.",
+      "credit": "Adam Kraus and Brian Simanek posed Problem Two dot Six in their first preprint. Their Theorem Two dot Seven settles degree one and identifies the side length threshold for the isosceles maximizer in degree two. Its proof analyzes the displaced maximizers at longer side lengths.",
+      "motivation": "Kraus and Simanek ask how the triangles that maximize Bergman polynomial content at unit area change with the approximation degree and the length of one prescribed side.",
+      "statement": "For every positive integer $N$ and every real $a>0$, determine all triangles of area one with a side of length $a$ that maximize $\\rho_N$ among triangles with those two constraints.\n\nFor the normalization in the paper, put the chosen side between $0$ and $ia$ in the complex plane and write the third vertex as $-2/a+i\\lambda$ with $\\lambda\\in\\mathbb{R}$. Give an exact rule in terms of $N$ and $a$ for the maximizing offsets $\\lambda$. Prove that the rule gives every offset whose triangle attains the global maximum and that each offset it gives attains that maximum.",
+      "title": "Kraus–Simanek Problem 2.6 on Bergman polynomial content of triangles with a fixed side length"
+    },
+    "zh": {
+      "contribution": "给出从逼近次数与指定边长得到全部最大化偏移量的精确规则，并证明输出的有限列表非空，且一个偏移量在列表中当且仅当它达到全局最大值。",
+      "credit": "Adam Kraus 和 Brian Simanek 在预印本第一版提出问题二点六。他们的定理二点七解决一次情形，并给出二次情形中等腰三角形取得最大值的边长阈值。定理的证明还分析了更长边长时偏离中点的最大值点。",
+      "motivation": "Kraus 和 Simanek 研究面积固定为一且指定一条边长时，使 Bergman 多项式含量最大的三角形如何随逼近次数与指定边长变化。",
+      "statement": "对每个正整数 $N$ 和每个正实数 $a$，求出面积为一且有一条边长为 $a$ 的三角形中，使 $\\rho_N$ 取到最大值的全部三角形。\n\n按原文的坐标归一化，把所选边的端点放在复平面的 $0$ 和 $ia$，并将第三个顶点写成 $-2/a+i\\lambda$，其中 $\\lambda\\in\\mathbb{R}$。给出由 $N$ 和 $a$ 确定最大化偏移量 $\\lambda$ 的精确规则，并证明规则恰好给出取到全局最大值的全部偏移量。",
+      "title": "Kraus–Simanek 问题 2.6：固定边长三角形的 Bergman 多项式含量最大化"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-023632-88C5-FixedSideTriangleBergmanPolynomialContentMaximizers",
+  "review_scope": {
+    "boundary_cases": "Zero degree and zero side length lie outside the prescribed parameters. The three vertices are noncollinear for every offset at positive side length. Every tied maximizing offset satisfies the weak inequality, including an isosceles offset when it is optimal.",
+    "correspondence": {
+      "conclusion": "For each pair of parameters the Lean target asks for a nonempty finite list whose membership is equivalent to the objective at that offset being at least as large as the objective at every real offset.",
+      "correspondence": "The normalization in Figure Two represents every admissible triangle after choosing the order of the side endpoints and applying a translation and a rotation. The squared distance is invariant under these motions because the polynomial space is carried to itself and the added conjugate translation is constant.",
+      "definitions": "Page two defines the objective as the squared distance in planar square integrable norm from complex conjugation to complex polynomials of bounded degree. Lean uses the infimum over the corresponding coefficient vectors.",
+      "hypotheses": "The degree is positive and the prescribed side length is a positive real. The vertical base and horizontal altitude of two divided by the side length encode area one.",
+      "reviewer": "site-review-hvEgk1GxP2UIRmkfhljTIwl4KfyvrDEKp3PFdLEOFJU",
+      "scope": "An answer is required to provide the exact rule in the manuscript. Lean verifies existence and finiteness of the list and both directions of its membership specification. The paper gives low degree results, with the general degree classification left open in the cited version.",
+      "source_statement": "Problem Two dot Six on page six of the first arXiv version asks for the triangles of area one maximizing the degree specific objective for every positive integer degree and every positive prescribed side length."
+    },
+    "dependencies": "The source for the objective is page two and the geometric normalization is in the proof of Theorem Two dot Seven with Figure Two. The target uses Mathlib definitions of convex hull, complex volume, the real integral, and infimum.",
+    "domains": "The degree ranges over positive integers, the side length over positive reals, and both the proposed and comparison offsets over all real numbers. The domain of integration is the open triangle in the complex plane.",
+    "nonvacuity": "Every positive side length admits a triangle of area one, and the zero polynomial guarantees a nonempty approximation class. The target requires a nonempty output list and includes comparison against every admissible offset.",
+    "preparer": "site-publication-747b8b7e17bd0f7a9dd521c34cb65a2f40c5bbfe",
+    "reviewer": "site-review-hvEgk1GxP2UIRmkfhljTIwl4KfyvrDEKp3PFdLEOFJU",
+    "source_sha256": "f4864dddf42ccde799787f6eb29a6aae20ebd97d0ea8ab2991e93fc49f23f020",
+    "target_digest": "981abf087dee0030c431b29bdde1c1844be1f3454f668bd79238304df98d6565"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Adam Kraus",
+      "Brian Simanek"
+    ],
+    "locator": "Section Two, Problem Two dot Six, on page six.",
+    "path": "README.md",
+    "prior_credit": "Kraus and Simanek proved the degree-one case and identified the range of side lengths for which the isosceles triangle with the prescribed base maximizes the degree-two content. Their proof also describes the critical points beyond that range. See Theorem Two dot Seven and its proof on pages six to eight.",
+    "revision": "747b8b7e17bd0f7a9dd521c34cb65a2f40c5bbfe",
+    "sha256": "f4864dddf42ccde799787f6eb29a6aae20ebd97d0ea8ab2991e93fc49f23f020"
+  },
+  "source_digest": "f4864dddf42ccde799787f6eb29a6aae20ebd97d0ea8ab2991e93fc49f23f020",
+  "sources": {
+    "README.md": {
+      "sha256": "f4864dddf42ccde799787f6eb29a6aae20ebd97d0ea8ab2991e93fc49f23f020"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let triangle (baseLength offset : ℝ) : Set ℂ :=\n    interior (convexHull ℝ ({0, Complex.mk 0 baseLength,\n      Complex.mk (-2 / baseLength) offset} : Set ℂ))\n  let contentSquared (degree : ℕ) (baseLength offset : ℝ) : ℝ :=\n    sInf (Set.range fun coefficients : Fin (degree + 1) → ℂ =>\n      MeasureTheory.integral\n        ((MeasureTheory.volume : MeasureTheory.Measure ℂ).restrict (triangle baseLength offset))\n        (fun z : ℂ =>\n          ‖star z - Finset.univ.sum (fun j : Fin (degree + 1) =>\n            coefficients j * z ^ j.val)‖ ^ 2))\n  ∀ (degree : ℕ) (baseLength : ℝ), 0 < degree → 0 < baseLength →\n    ∃ offsets : List ℝ, offsets ≠ [] ∧\n      ∀ offset : ℝ, offset ∈ offsets ↔\n        ∀ otherOffset : ℝ,\n          contentSquared degree baseLength otherOffset ≤ contentSquared degree baseLength offset\n",
+    "state": "preparing",
+    "target_digest": "981abf087dee0030c431b29bdde1c1844be1f3454f668bd79238304df98d6565"
+  },
+  "target_id": "proposition"
+}

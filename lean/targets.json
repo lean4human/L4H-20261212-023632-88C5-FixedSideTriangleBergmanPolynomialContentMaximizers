@@ -24,6 +24,30 @@
           "value": "本题要求确定所有最大化三角形的形状如何随逼近次数和指定边长变化。已知的二次情形表明，指定边长超过阈值后，以该边为底的等腰三角形失去最优性。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero degree and zero side length lie outside the prescribed parameters. The three vertices are noncollinear for every offset at positive side length. Every tied maximizing offset satisfies the weak inequality, including an isosceles offset when it is optimal.",
+        "correspondence": {
+          "conclusion": "For each pair of parameters the Lean target asks for a nonempty finite list whose membership is equivalent to the objective at that offset being at least as large as the objective at every real offset.",
+          "correspondence": "The normalization in Figure Two represents every admissible triangle after choosing the order of the side endpoints and applying a translation and a rotation. The squared distance is invariant under these motions because the polynomial space is carried to itself and the added conjugate translation is constant.",
+          "definitions": "Page two defines the objective as the squared distance in planar square integrable norm from complex conjugation to complex polynomials of bounded degree. Lean uses the infimum over the corresponding coefficient vectors.",
+          "hypotheses": "The degree is positive and the prescribed side length is a positive real. The vertical base and horizontal altitude of two divided by the side length encode area one.",
+          "reviewer": "site-review-hvEgk1GxP2UIRmkfhljTIwl4KfyvrDEKp3PFdLEOFJU",
+          "scope": "An answer is required to provide the exact rule in the manuscript. Lean verifies existence and finiteness of the list and both directions of its membership specification. The paper gives low degree results, with the general degree classification left open in the cited version.",
+          "source_statement": "Problem Two dot Six on page six of the first arXiv version asks for the triangles of area one maximizing the degree specific objective for every positive integer degree and every positive prescribed side length."
+        },
+        "dependencies": "The source for the objective is page two and the geometric normalization is in the proof of Theorem Two dot Seven with Figure Two. The target uses Mathlib definitions of convex hull, complex volume, the real integral, and infimum.",
+        "domains": "The degree ranges over positive integers, the side length over positive reals, and both the proposed and comparison offsets over all real numbers. The domain of integration is the open triangle in the complex plane.",
+        "evidence": {
+          "audit_sha256": "21647e554b0e552112e90b63d948ebec3c7122fe1923fc5e7145a6798367448d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aeabf3ce0718dab90832345656b667cfe05943ef44b4f43b2e1f25c0424736a3"
+        },
+        "nonvacuity": "Every positive side length admits a triangle of area one, and the zero polynomial guarantees a nonempty approximation class. The target requires a nonempty output list and includes comparison against every admissible offset.",
+        "preparer": "site-publication-747b8b7e17bd0f7a9dd521c34cb65a2f40c5bbfe",
+        "reviewer": "site-review-hvEgk1GxP2UIRmkfhljTIwl4KfyvrDEKp3PFdLEOFJU",
+        "source_sha256": "f4864dddf42ccde799787f6eb29a6aae20ebd97d0ea8ab2991e93fc49f23f020",
+        "target_digest": "981abf087dee0030c431b29bdde1c1844be1f3454f668bd79238304df98d6565"
+      },
       "source": {
         "authors": [
           "Adam Kraus",
@@ -35,7 +59,7 @@
         "revision": "747b8b7e17bd0f7a9dd521c34cb65a2f40c5bbfe",
         "sha256": "f4864dddf42ccde799787f6eb29a6aae20ebd97d0ea8ab2991e93fc49f23f020"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "981abf087dee0030c431b29bdde1c1844be1f3454f668bd79238304df98d6565"
     }
   }
